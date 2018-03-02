@@ -50,5 +50,35 @@ Ce fichier créer notre model pour la meteo d'un site qui sera enregistrée dans
 * Il y a une route **/api/getFlyable/longitude_du_site/latitude_du_site** qui va récupérer les données météo les plus récentes du site de vole et dire si oui ou non le site est praticable.
 * Pour automatiser la sauvegarde des données météo des sites de voles on utilise la fonction `setInterval(getWeatherData,timer, 'meteo'); `, cette fonction est propre à Node et elle nous permet dans le cas présent de lancer avec un intervalle de 2 heures la fonction `getWeatherData()` grâce au temps défini dans la variable `timer`.
 
+## /api/routes/sites/sites.js
+* Ici on retrouve le CRUD pour les sites de vole.
+* La route **/api/sites/getSite/id_du_site** méthode **GET** renvoie le site qui correspond à l'**id**.
+* La route **/api/sites/getAllSites** méthode **GET** renvoie tous les sites de vols.
+* La route **/api/sites/createSite** méthode **POST** permet de créer d'ajouter un nouveau site de vol à la bdd. Le format de la requête post pour cette route doit être de cette forme là : `{
+	"name": "test",
+	"zipcode": 69390,
+	"lat": 6,
+	"lon": 9,
+	"pratiques": {
+               "pratique": [
+                  {
+                     "_value": "delta"
+                  },
+                  {
+                     "_value": "parapente"
+                  }
+               ]
+            },
+            "orientations": {
+               "orientation": [
+                  {
+                     "_value": "E"
+                  }
+               ]
+            }
+}`
+* La route **/api/sites/deleteSite** méthode **DELETE** permet de supprimer le site spécifié.
+* La route **/api/sites/updateSite** méthode **PUT** permet de mettre à jour les données d'un site spécifié. 
+
 ## Tout les index.js 
 Les index.js sont les fichiers qui vont gérer les routes entre les fichiers de l'api grâce à la dépendance express.
