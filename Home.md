@@ -26,10 +26,13 @@ Ce dossier contient toutes nos routes et nos models de base de données.
 ## app.js
 Dans ce ficher, on retrouve notre serveur node avec express: 
 * `app.use(bodyParser.json());`
-* `app.use(express.static(path.join(__dirname, 'app/dist')));`
 * `app.use('/api', require('./api'));`
 
 * `app.listen(process.env.PORT, function() {`
 *   `console.log('Le serveur répond sur le port: '+ process.env.PORT);`
 * `});`
+Ceux sont les quelques lignes qui permettent de faire tourner le serveur en utilisant bodyParser qui permet de parser le json.
 
+Dans notre fichier app.js on retrouve une route : **host/mysql/init**
+`app.get('/mysql/init', function(req,res){/*script d'ajout des données*/}`
+Cette route permet de remplir la base de données en récupérant les données du fichier json et en les ajoutants à notre base de données mysql.
