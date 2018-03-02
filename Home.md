@@ -36,3 +36,6 @@ Ceux sont les quelques lignes qui permettent de faire tourner le serveur en util
 Dans notre fichier app.js on retrouve une route : **host/mysql/init**
 `app.get('/mysql/init', function(req,res){/*script d'ajout des données*/}`
 Cette route permet de remplir la base de données en récupérant les données du fichier json et en les ajoutants à notre base de données mysql.
+
+## config.js
+Dans ce fichier on retrouve la configuration des connections aux deux bdd en utilisant des variables d’environnement grâce à la dépendance **'dotenv'** et le fichier **.env**.
