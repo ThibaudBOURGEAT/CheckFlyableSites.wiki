@@ -44,9 +44,11 @@ Dans ce fichier on retrouve la configuration des connections aux deux bdd en uti
 Ce fichier créer notre model pour la meteo d'un site qui sera enregistrée dans notre **bdd NoSQL**.
 
 ## /api/routes/meteo/meteo.js
-Ici il y a plusieurs éléments très important.
-Dans un premier temps on y retrouve la fonction : `getWheatherData()`, cette fonction va permettre d'enregistrer toutes les météos pour chaque site. Dans cette fonction on appelle une autre fonction : `checkIsFlyable()`, qui va vérifier si le site de vole praticable. Cette donnée qui vérifie si le site est praticable est sauvegardée dans la météo du site.
-Il y a une route **/api/getFlyable/longitude_du_site/latitude_du_site** qui va récupérer les données météo les plus récentes du site de vole et dire si oui ou non le site est praticable.
+* Ici il y a plusieurs éléments très important.
+* Dans un premier temps on y retrouve la fonction : `getWheatherData()`, cette fonction va permettre d'enregistrer toutes les météos pour chaque site.
+* Dans cette fonction on appelle une autre fonction : `checkIsFlyable()`, qui va vérifier si le site de vole praticable. Cette donnée qui vérifie si le site est praticable est sauvegardée dans la météo du site.
+* Il y a une route **/api/getFlyable/longitude_du_site/latitude_du_site** qui va récupérer les données météo les plus récentes du site de vole et dire si oui ou non le site est praticable.
+* Pour automatiser la sauvegarde des données météo des sites de voles on utilise la fonction `setInterval(getWeatherData,timer, 'meteo'); `, cette fonction est propre à Node et elle nous permet dans le cas présent de lancer avec un intervalle de 2 heures la fonction `getWeatherData()` grâce au temps défini dans la variable `timer`.
 
 ## Tout les index.js 
 Les index.js sont les fichiers qui vont gérer les routes entre les fichiers de l'api grâce à la dépendance express.
